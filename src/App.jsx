@@ -9,6 +9,7 @@ import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { Terms, Privacy, Cookies } from "./pages/Legal.jsx";
 import { isSoundOn, setSound, sfx } from "./lib/sound.js";
+import PageLoader from "./components/PageLoader.jsx";
 
 export default function App() {
   // Admin mode: set VITE_ADMIN=true in .env.local, then restart `npm run dev`
@@ -36,18 +37,21 @@ export default function App() {
   };
 
   return (
-    <Routes>
-      <Route element={<Layout credits={credits} isAdmin={isAdmin} soundOn={soundOn} onSound={toggleSound} />}>
-        <Route index element={<Home />} />
-        <Route path="spread_types/:id" element={<ReadingPage credits={credits} onSpend={spend} />} />
-        <Route path="purchases" element={<Credits credits={credits} isAdmin={isAdmin} onAdd={add} />} />
-        <Route path="purchases/credits" element={<CreditPacks credits={credits} isAdmin={isAdmin} onAdd={add} />} />
-        <Route path="terms" element={<Terms />} />
-        <Route path="privacy" element={<Privacy />} />
-        <Route path="cookies" element={<Cookies />} />
-        <Route path="contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <>
+      <PageLoader />
+      <Routes>
+        <Route element={<Layout credits={credits} isAdmin={isAdmin} soundOn={soundOn} onSound={toggleSound} />}>
+          <Route index element={<Home />} />
+          <Route path="spread_types/:id" element={<ReadingPage credits={credits} onSpend={spend} />} />
+          <Route path="purchases" element={<Credits credits={credits} isAdmin={isAdmin} onAdd={add} />} />
+          <Route path="purchases/credits" element={<CreditPacks credits={credits} isAdmin={isAdmin} onAdd={add} />} />
+          <Route path="terms" element={<Terms />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="cookies" element={<Cookies />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </>
   );
 }

@@ -134,3 +134,29 @@ details[open] > :not(summary) { animation: rise .45s cubic-bezier(.2,.8,.2,1) bo
 .container-page { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 1rem; }
 @media (min-width: 640px) { .container-page { padding-inline: 1.5rem; } }
 @media (min-width: 1024px) { .container-page { padding-inline: 5.5rem; } }
+
+/* ═══ VEIL LIFT LOADER ══════════════════════════════════ */
+.loader-moon {
+  animation: veilMoon 2s ease-in-out infinite;
+}
+@keyframes veilMoon {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); filter: drop-shadow(0 0 14px rgba(212,166,74,.8)); }
+}
+.loader-star {
+  animation: veilStar 1.3s ease-in-out infinite;
+}
+@keyframes veilStar {
+  0%, 100% { opacity: 0.3; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+.loader-spark {
+  animation: veilSpark 2.2s ease-in-out infinite;
+}
+@keyframes veilSpark {
+  0%, 100% { opacity: 0; transform: translateY(18px) scale(0.5); }
+  50% { opacity: 1; transform: translateY(-18px) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-moon, .loader-star, .loader-spark { animation: none !important; }
+}

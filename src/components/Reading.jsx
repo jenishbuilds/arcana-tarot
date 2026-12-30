@@ -207,10 +207,25 @@ export default function Reading({ spread, credits, onSpend }) {
 
             <p className="mt-6 text-center text-parchment/70">Not sure what to ask? Tap an example:</p>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
-              {spread.examples.map((ex) => (
-                <button key={ex} type="button" disabled={locked} onClick={() => setQuestion(ex)}
-                  className="rounded-full border border-gold/40 px-4 py-1 text-md transition hover:border-gold disabled:opacity-50">{ex}</button>
-              ))}
+              {spread.examples.map((ex) => {
+                const selected = question.trim() === ex.trim();
+                return (
+                  <button
+                    key={ex}
+                    type="button"
+                    disabled={locked}
+                    aria-pressed={selected}
+                    onClick={() => setQuestion(ex)}
+                    className={`rounded-full border px-4 py-1 text-base transition disabled:opacity-50 ${
+                      selected
+                        ? "border-gold bg-gold text-night font-semibold shadow-[0_0_18px_rgba(212,166,74,.45)]"
+                        : "border-gold/40 text-parchment hover:border-gold"
+                    }`}
+                  >
+                    {ex}
+                  </button>
+                );
+              })}
             </div>
 
             <label htmlFor="q" className="sr-only">Your question</label>
@@ -248,7 +263,7 @@ export default function Reading({ spread, credits, onSpend }) {
 
         {stage !== "spread" && (
           <div className="deck-float relative mx-auto mt-10 h-60 w-36" aria-hidden="true">
-            <Astrolabe className="pointer-events-none absolute left-1/2 top-1/2 h-[22rem] w-[22rem] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-40" />
+            <Astrolabe className="pointer-events-none absolute left-1/2 top-1/2 h-[20rem] w-[20rem] md:h-[22rem] md:w-[22rem] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-40" />
             {Array.from({ length: 12 }, (_, i) => (
               <div key={i} className={`absolute rounded-[6%/3.5%] shadow-[0_0_0_1px_rgba(246,234,210,.65),3px_3px_7px_rgba(0,0,0,.6)] ${stage === "shuffling" ? "riffle" : ""}`}
                 style={{ left: i * 3, top: i * 3, zIndex: 12 - i, "--dx": i % 2 ? "70px" : "-70px", "--rot": i % 2 ? "6deg" : "-6deg", "--d": `${i * 0.05}s` }}>

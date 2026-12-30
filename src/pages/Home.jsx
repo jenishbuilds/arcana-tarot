@@ -40,18 +40,18 @@ export default function Home() {
   return (
     <main>
       <section className="container-page grid items-center gap-12 pt-32 pb-20 md:grid-cols-2">
+        <div className="relative flex justify-center py-10" aria-hidden="true">
+          <Astrolabe className="pointer-events-none absolute left-1/2 top-1/2 h-[20rem] w-[20rem]  md:h-[26rem] md:w-[26rem] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-45" />
+          {heroCards.map((c, i) => (
+            <div key={c.name} style={{ transform: `rotate(${(i - 1) * 12}deg) translateY(${i === 1 ? -18 : 6}px)` }} className="float-wrap relative -mx-4 sm:-mx-3">
+              <div className="float-card"><TarotCard card={c} faceUp={flipped > i} className="w-25 sm:w-40" /></div>
+            </div>
+          ))}
+        </div>
         <div>
           <h1 className="font-title text-4xl leading-tight text-gold sm:text-6xl">Ask. Draw. Be read.</h1>
           <p className="mt-6 max-w-md text-2xl leading-snug">Shuffle a real deck, choose the cards that call to you, and receive a reading written for your question.</p>
           <Link to="/#readings" className={`${btn} mt-8`}>Choose a reading</Link>
-        </div>
-        <div className="relative flex justify-center py-10" aria-hidden="true">
-          <Astrolabe className="pointer-events-none absolute left-1/2 top-1/2 h-[26rem] w-[26rem] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-45" />
-          {heroCards.map((c, i) => (
-            <div key={c.name} style={{ transform: `rotate(${(i - 1) * 12}deg) translateY(${i === 1 ? -18 : 6}px)` }} className="float-wrap relative -mx-4 sm:-mx-3">
-              <div className="float-card"><TarotCard card={c} faceUp={flipped > i} className="w-28 sm:w-40" /></div>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -117,15 +117,23 @@ export default function Home() {
       <section id="deck" aria-labelledby="deck-title" className="container-page scroll-mt-6 py-24">
         <Title id="deck-title">Meet the deck</Title>
         <Lead>Tarot has 78 cards. The 22 Major Arcana speak of life's big themes, and the 56 Minor Arcana, in four suits, speak of everyday matters.</Lead>
-        <ul className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-5">
+        <ul className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {DECK.map((d) => (
-            <li key={d.name} className="last:col-span-2 last:w-[calc(50%-.75rem)] last:justify-self-center md:last:col-span-1 md:last:w-auto md:last:justify-self-auto">
+            <li key={d.name}>
               <FoilCard className="h-full" inner="px-3 pb-6 pt-6 text-center sm:px-4">
                 <TiltCard className="mx-auto w-28 sm:w-32">
-                  <img src={d.img} alt={`${d.name}: sample card`} loading="lazy" className="block aspect-[300/527] w-full rounded-[6%/3.5%] object-cover ring-1 ring-gold/70 shadow-[0_8px_20px_rgba(0,0,0,.6)]" />
+                  <img
+                    src={d.img}
+                    alt={`${d.name}: sample card`}
+                    loading="lazy"
+                    className="block aspect-[300/527] w-full rounded-[6%/3.5%] object-cover ring-1 ring-gold/70 shadow-[0_8px_20px_rgba(0,0,0,.6)]"
+                  />
                 </TiltCard>
                 <h3 className="mt-4 font-display text-xl text-gold">{d.name}</h3>
-                <p className="mt-1 flex items-center justify-center gap-2 font-display text-base text-parchment/85"><ElementGlyph kind={d.el} className="h-5 w-5 text-gold" />{d.tag}</p>
+                <p className="mt-1 flex items-center justify-center gap-2 font-display text-base text-parchment/85">
+                  <ElementGlyph kind={d.el} className="h-5 w-5 text-gold" />
+                  {d.tag}
+                </p>
                 <p className="mt-2 text-xl leading-snug text-parchment/90">{d.text}</p>
               </FoilCard>
             </li>
@@ -160,7 +168,7 @@ export default function Home() {
       {/* Closing call to action, with the wheel turning behind it */}
       <section aria-labelledby="cta-title" className="container-page py-24 pb-36">
         <FoilCard corners inner="px-6 py-14 text-center sm:px-12">
-          <Astrolabe className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-25" />
+          <Astrolabe className="pointer-events-none absolute left-1/2 top-1/2 h-[20rem] w-[20rem] md:h-[30rem] md:w-[30rem] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-25" />
           <div className="relative">
             <h2 id="cta-title" className="font-title text-3xl sm:text-4xl">Ready to draw your card?</h2>
             <p className="mx-auto mt-4 max-w-xl text-xl leading-relaxed text-parchment/90">Your free card of the day is one click away. No account, no cost, and it takes less than a minute.</p>

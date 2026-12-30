@@ -50,6 +50,7 @@ export default function Credits({ credits, isAdmin, onAdd }) {
   };
 
   return (
+    <>
     <main className="container-page py-14 text-center">
       <section aria-labelledby="credits-title">
         <h1 id="credits-title" className="font-title text-4xl sm:text-5xl">Credits</h1>
@@ -118,20 +119,29 @@ export default function Credits({ credits, isAdmin, onAdd }) {
 
       <section aria-labelledby="costs-title" className="mt-20">
         <Title id="costs-title">What each reading costs</Title>
-        <ul className="mt-8 grid gap-4 text-left lg:grid-cols-2">
+        <ul className="mt-8 grid grid-cols-1 gap-4 text-left lg:grid-cols-2">
           {SPREADS.map((s) => (
-            <li key={s.id} className="lg:last:col-span-2 lg:last:mx-auto lg:last:w-[calc(50%-.5rem)]">
+            <li key={s.id} className="lg:last:col-span-2 lg:last:mx-auto lg:last:w-1/2">
               <FoilCard inner="p-0">
-                <Link to={`/spread_types/${s.id}`} className="flex items-center gap-4 px-4 py-4 transition hover:bg-white/5 sm:px-6">
+                <Link
+                  to={`/spread_types/${s.id}`}
+                  className="flex items-center gap-4 overflow-hidden px-4 py-4 transition hover:bg-white/5 sm:px-6"
+                >
                   <MiniStack n={s.positions.length} />
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-xl leading-tight text-gold">{s.title}</span>
-                    <span className="text-lg text-parchment/80">{s.positions.length} card{s.positions.length > 1 ? "s" : ""}</span>
+                    <span className="text-lg text-parchment/80">
+                      {s.positions.length} card{s.positions.length > 1 ? "s" : ""}
+                    </span>
                   </span>
                   {s.cost ? (
-                    <span className="shrink-0 rounded-full bg-gold px-4 py-1 font-display text-lg text-night">{s.cost} credits</span>
+                    <span className="shrink-0 rounded-full bg-gold px-4 py-1 font-display text-lg text-night">
+                      {s.cost} credits
+                    </span>
                   ) : (
-                    <span className="shrink-0 rounded-full border border-gold px-4 py-1 font-display text-lg text-gold">Free</span>
+                    <span className="shrink-0 rounded-full border border-gold px-4 py-1 font-display text-lg text-gold">
+                      Free
+                    </span>
                   )}
                 </Link>
               </FoilCard>
@@ -165,8 +175,8 @@ export default function Credits({ credits, isAdmin, onAdd }) {
       </section>
 
       <div className="mt-16"><Divider /></div>
-
-      {modalPack && <CreditRequestModal pack={modalPack} onClose={() => setModalPack(null)} />}
     </main>
+    {modalPack && <CreditRequestModal pack={modalPack} onClose={() => setModalPack(null)} />}
+    </>
   );
 }

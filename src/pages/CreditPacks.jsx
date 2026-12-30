@@ -15,6 +15,7 @@ export default function CreditPacks({ credits, isAdmin }) {
   const [modalPack, setModalPack] = useState(null);
 
   return (
+    <>
     <main className="container-page py-14 text-center">
       <section aria-labelledby="packs-title">
         <Link to="/purchases" className="text-xl text-gold underline-offset-4 hover:underline">← Back to credits</Link>
@@ -75,8 +76,8 @@ export default function CreditPacks({ credits, isAdmin }) {
           Not sure which pack? See <Link to="/purchases" className="text-gold underline underline-offset-4">what each reading costs</Link>.
         </p>
       </section>
-
-      {modalPack && <CreditRequestModal pack={modalPack} onClose={() => setModalPack(null)} />}
     </main>
+    {modalPack && <CreditRequestModal pack={modalPack} onClose={() => setModalPack(null)} />}
+    </>
   );
 }

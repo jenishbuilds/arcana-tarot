@@ -4,6 +4,7 @@ export const SITE = {
   tagline: "Shuffle a real deck, choose your cards and read what they say.",
   email: "jenishbuilds@gmail.com", // TODO: replace with your real email
   updated: "December 2026",
+  web3formsKey: "c6567027-c123-4d90-8e7e-362ca99c8eec",
 };
 
 // DEMO prices. No payment is taken: the buttons only add credits on this device.

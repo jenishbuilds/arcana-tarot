@@ -270,7 +270,7 @@ export default function Reading({ spread, credits, onSpend }) {
                 {p && !open && (
                   <button type="button" onClick={() => flip(i)} aria-label={`Reveal card ${i + 1}: ${pos}`}
                     className="rounded-[6%/3.5%] ring-2 ring-gold/70 transition-transform hover:-translate-y-1 focus-visible:-translate-y-1">
-                    <TarotCard />
+                    <TarotCard card={p.card} reversed={p.reversed} />
                   </button>
                 )}
                 {p && open && <TarotCard card={p.card} reversed={p.reversed} faceUp />}
